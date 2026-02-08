@@ -1,0 +1,790 @@
+hi<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Valentine ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffccd5 0%, #ffb6c1 50%, #ffcccc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 0, 102, 0.2);
+            max-width: 800px;
+            width: 100%;
+            z-index: 10;
+            position: relative;
+            border: 10px solid #ff4d94;
+            transition: all 0.5s ease;
+        }
+        
+        h1 {
+            color: #ff3385;
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .heart-icon {
+            color: #ff3385;
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: heartbeat 1.2s infinite;
+        }
+        
+        p {
+            color: #cc0066;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 20px 45px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        #yes-btn {
+            background: linear-gradient(145deg, #ff4d94, #ff1a75);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 51, 133, 0.4);
+            background: linear-gradient(145deg, #ff1a75, #ff0066);
+        }
+        
+        #no-btn {
+            background: linear-gradient(145deg, #ffcccc, #ff9999);
+            color: #ff3385;
+            position: relative;
+        }
+        
+        #no-btn:hover {
+            background: linear-gradient(145deg, #ff9999, #ff6666);
+        }
+        
+        /* Love Letter Styles */
+        .love-letter-container {
+            display: none;
+            margin-top: 40px;
+            animation: fadeIn 1s;
+        }
+        
+        .love-letter {
+            background: #fff9fb;
+            padding: 40px;
+            border-radius: 20px;
+            border: 5px solid #ffccdd;
+            box-shadow: 0 10px 30px rgba(255, 0, 102, 0.15);
+            text-align: left;
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .love-letter:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, #ff3385, #ffcc00, #33cc33, #3399ff, #cc33ff);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .letter-content h2 {
+            color: #ff3385;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .letter-content p {
+            color: #660033;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .letter-signature {
+            text-align: right;
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ff3385;
+        }
+        
+        .open-roses-btn {
+            margin-top: 30px;
+            padding: 15px 35px;
+            background: linear-gradient(145deg, #ff4d94, #ff3385);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(255, 51, 133, 0.3);
+        }
+        
+        .open-roses-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(145deg, #ff3385, #ff0066);
+        }
+        
+        /* Roses Bouquet Styles */
+        .roses-container {
+            display: none;
+            margin-top: 50px;
+            animation: fadeIn 1.5s;
+        }
+        
+        .bouquet {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            margin: 0 auto 50px;
+        }
+        
+        .rose {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 20%, #ff0066, #cc0044);
+            border-radius: 0 0 40px 40px;
+            transform-origin: bottom center;
+        }
+        
+        .rose:before {
+            content: "";
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #ff3385, #ff0066);
+            border-radius: 50%;
+            top: -30px;
+            left: 10px;
+        }
+        
+        .rose:after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 150px;
+            background: linear-gradient(to bottom, #228B22, #32CD32);
+            top: 120px;
+            left: 35px;
+            border-radius: 5px;
+        }
+        
+        .rose1 { left: 110px; top: 50px; transform: rotate(-10deg); }
+        .rose2 { left: 150px; top: 30px; transform: rotate(5deg); }
+        .rose3 { left: 190px; top: 50px; transform: rotate(15deg); }
+        .rose4 { left: 70px; top: 80px; transform: rotate(-20deg); }
+        .rose5 { left: 230px; top: 80px; transform: rotate(25deg); }
+        .rose6 { left: 130px; top: 100px; transform: rotate(-5deg); }
+        .rose7 { left: 170px; top: 100px; transform: rotate(10deg); }
+        
+        .bouquet-base {
+            position: absolute;
+            width: 200px;
+            height: 30px;
+            background: linear-gradient(to right, #8B4513, #A0522D);
+            border-radius: 50%;
+            bottom: 0;
+            left: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .message-bubble {
+            position: absolute;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 250px;
+            font-size: 1rem;
+            color: #660033;
+            border: 2px solid #ffccdd;
+            z-index: 5;
+        }
+        
+        .message-bubble:before {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+        
+        .message-left {
+            left: -280px;
+            top: 50px;
+        }
+        
+        .message-left:before {
+            border-width: 10px 0 10px 15px;
+            border-color: transparent transparent transparent white;
+            right: -15px;
+            top: 20px;
+        }
+        
+        .message-right {
+            right: -280px;
+            top: 150px;
+        }
+        
+        .message-right:before {
+            border-width: 10px 15px 10px 0;
+            border-color: transparent white transparent transparent;
+            left: -15px;
+            top: 20px;
+        }
+        
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 70px;
+            border-radius: 50%;
+            bottom: -100px;
+            z-index: 1;
+            animation: floatUp 20s linear infinite;
+        }
+        
+        .balloon:before {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.7);
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .balloon:nth-child(odd) {
+            background: radial-gradient(circle at 30% 30%, #ff4d94, #ff1a75);
+        }
+        
+        .balloon:nth-child(even) {
+            background: radial-gradient(circle at 30% 30%, #ffcc00, #ff9900);
+        }
+        
+        .balloon:nth-child(3n) {
+            background: radial-gradient(circle at 30% 30%, #33cc33, #009900);
+        }
+        
+        .balloon:nth-child(5n) {
+            background: radial-gradient(circle at 30% 30%, #3399ff, #0066cc);
+        }
+        
+        .balloon:nth-child(7n) {
+            background: radial-gradient(circle at 30% 30%, #cc33ff, #9900cc);
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff4d94;
+            opacity: 0.7;
+            z-index: 1;
+            animation: floatHearts 15s linear infinite;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                bottom: -100px;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(20deg);
+                bottom: 120vh;
+            }
+        }
+        
+        @keyframes floatHearts {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            color: #ff3385;
+            font-size: 1rem;
+            opacity: 0.8;
+            z-index: 10;
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            p {
+                font-size: 1.1rem;
+            }
+            
+            button {
+                padding: 16px 35px;
+                font-size: 1.3rem;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+            }
+            
+            .love-letter {
+                padding: 25px;
+            }
+            
+            .letter-content h2 {
+                font-size: 2.2rem;
+            }
+            
+            .message-bubble {
+                position: relative;
+                left: auto !important;
+                right: auto !important;
+                top: auto !important;
+                margin: 20px auto;
+                max-width: 90%;
+            }
+            
+            .message-bubble:before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Balloons -->
+    <div class="balloons-container"></div>
+    
+    <!-- Floating hearts -->
+    <div class="floating-hearts-container"></div>
+    
+    <!-- Main content -->
+    <div class="container">
+        <h1>Will You Be My Permanent Valentine?</h1>
+        
+        <div class="heart-icon">
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <p>From the moment we met, you've filled my life with joy and happiness. Every day with you feels like a beautiful dream. Will you make me the happiest person and be my Valentine forever?</p>
+        
+        <div class="buttons-container">
+            <button id="yes-btn">Yes, Absolutely! <i class="fas fa-heart"></i></button>
+            <button id="no-btn">No</button>
+        </div>
+        
+        <!-- Love Letter Section -->
+        <div class="love-letter-container" id="loveLetter">
+            <div class="love-letter">
+                <div class="letter-content">
+                    <h2>My Dearest Love,</h2>
+                    <p>My heart overflows with emotions every time I think of you. You are the most amazing person I've ever met, and I feel incredibly lucky to have you in my life.</p>
+                    <p>Your smile brightens my darkest days, your laughter is my favorite melody, and your presence makes everything better. I cherish every moment we spend together, from our quiet conversations to our adventurous outings.</p>
+                    <p>With you, I've discovered parts of myself I never knew existed. You inspire me to be a better person every single day.</p>
+                    <p>On this special day dedicated to love, I want to reaffirm my feelings for you. My love for you grows stronger with each passing moment, and I promise to cherish and adore you today, tomorrow, and always.</p>
+                    <div class="letter-signature">
+                        Forever Yours,<br>
+                        Your Valentine ❤️
+                    </div>
+                </div>
+            </div>
+            <button class="open-roses-btn" id="openRosesBtn">
+                <i class="fas fa-gift"></i> Open Your Surprise! <i class="fas fa-gift"></i>
+            </button>
+        </div>
+        
+        <!-- Roses Bouquet Section -->
+        <div class="roses-container" id="rosesContainer">
+            <div class="bouquet">
+                <div class="rose rose1"></div>
+                <div class="rose rose2"></div>
+                <div class="rose rose3"></div>
+                <div class="rose rose4"></div>
+                <div class="rose rose5"></div>
+                <div class="rose rose6"></div>
+                <div class="rose rose7"></div>
+                <div class="bouquet-base"></div>
+                
+                <div class="message-bubble message-left">
+                    <i class="fas fa-heart" style="color:#ff3385; margin-right:5px;"></i>
+                    You make every day special just by being in it!
+                </div>
+                
+                <div class="message-bubble message-right">
+                    <i class="fas fa-star" style="color:#ffcc00; margin-right:5px;"></i>
+                    Your smile is my favorite thing in the world!
+                </div>
+                
+                <div class="message-bubble message-left" style="top: 250px;">
+                    <i class="fas fa-sun" style="color:#ff9900; margin-right:5px;"></i>
+                    You light up my life in ways you'll never know!
+                </div>
+                
+                <div class="message-bubble message-right" style="top: 320px;">
+                    <i class="fas fa-music" style="color:#cc33ff; margin-right:5px;"></i>
+                    My heart sings a love song just for you!
+                </div>
+            </div>
+            <div style="margin-top: 30px;">
+                <h2 style="color:#ff3385; font-family: 'Dancing Script', cursive; font-size: 2.5rem;">
+                    A Dozen Roses For My Love!
+                </h2>
+                <p style="color:#660033; font-size: 1.2rem; max-width: 600px; margin: 20px auto;">
+                    Each rose represents a month of love I want to share with you. 
+                    Red for passion, pink for admiration, and white for purity - 
+                    just like our beautiful relationship.
+                </p>
+                <button id="resetBtn" style="margin-top: 20px; padding: 12px 30px; background: linear-gradient(145deg, #33cc33, #009900); color: white; border: none; border-radius: 50px; font-size: 1.1rem; cursor: pointer;">
+                    <i class="fas fa-redo"></i> Start Over
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Made with <i class="fas fa-heart" style="color: #ff3385;"></i> for my special someone
+    </div>
+
+    <script>
+        // Create balloons
+        const balloonsContainer = document.querySelector('.balloons-container');
+        const heartsContainer = document.querySelector('.floating-hearts-container');
+        
+        for (let i = 0; i < 20; i++) {
+            // Create balloons
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            balloon.style.left = `${Math.random() * 100}%`;
+            balloon.style.animationDelay = `${Math.random() * 15}s`;
+            balloon.style.width = `${40 + Math.random() * 40}px`;
+            balloon.style.height = `${50 + Math.random() * 40}px`;
+            balloonsContainer.appendChild(balloon);
+            
+            // Create floating hearts
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.animationDelay = `${Math.random() * 10}s`;
+            heart.style.fontSize = `${20 + Math.random() * 30}px`;
+            heartsContainer.appendChild(heart);
+        }
+        
+        // Get elements
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const loveLetter = document.getElementById('loveLetter');
+        const openRosesBtn = document.getElementById('openRosesBtn');
+        const rosesContainer = document.getElementById('rosesContainer');
+        const resetBtn = document.getElementById('resetBtn');
+        const container = document.querySelector('.container');
+        
+        // Variables for button movement
+        let moveCount = 0;
+        const funnyMessages = [
+            "Nice try! 😜",
+            "You can't catch me! 🏃‍♂️",
+            "Think again! 🤔",
+            "I'm too quick! ⚡",
+            "Not so fast! 🐢",
+            "Try the other button! 👉",
+            "You're persistent! 💪",
+            "Almost got me! 🙅‍♂️",
+            "Too slow! 🐌",
+            "Missed me! 😎",
+            "So close! 😅",
+            "Maybe next time! 😉"
+        ];
+        
+        // Make the "No" button move when hovered
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+        
+        // Touch support for mobile
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+        
+        function moveNoButton() {
+            const buttonWidth = noBtn.offsetWidth;
+            const buttonHeight = noBtn.offsetHeight;
+            const containerRect = container.getBoundingClientRect();
+            
+            // Calculate max movement area
+            const maxX = containerRect.width - buttonWidth - 40;
+            const maxY = containerRect.height - buttonHeight - 40;
+            
+            // Generate random position within container
+            const randomX = Math.max(20, Math.random() * maxX);
+            const randomY = Math.max(20, Math.random() * maxY);
+            
+            // Apply new position
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            // Change button text with funny message
+            noBtn.innerHTML = funnyMessages[moveCount % funnyMessages.length];
+            moveCount++;
+            
+            // Reset button text after 1 second
+            setTimeout(() => {
+                noBtn.innerHTML = "No";
+            }, 1000);
+        }
+        
+        // Handle "Yes" button click
+        yesBtn.addEventListener('click', function() {
+            // Hide initial buttons
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            
+            // Show love letter with animation
+            loveLetter.style.display = 'block';
+            
+            // Update main text
+            document.querySelector('h1').innerHTML = "You've Made Me So Happy! ❤️";
+            document.querySelector('p').innerHTML = "Thank you for saying yes! I have a special letter and surprise for you.";
+            
+            // Create celebration effect
+            createCelebration();
+        });
+        
+        // Handle "Open Roses" button click
+        openRosesBtn.addEventListener('click', function() {
+            // Hide love letter
+            loveLetter.style.display = 'none';
+            
+            // Show roses bouquet
+            rosesContainer.style.display = 'block';
+            
+            // Update main text
+            document.querySelector('h1').innerHTML = "For My Handsome Valentine 💐";
+            document.querySelector('p').innerHTML = "These roses are just a small token of my endless love for you.";
+            
+            // Create rose petal effect
+            createRosePetals();
+        });
+        
+        // Handle reset button
+        resetBtn.addEventListener('click', function() {
+            // Reset everything
+            rosesContainer.style.display = 'none';
+            loveLetter.style.display = 'none';
+            
+            // Show initial buttons
+            yesBtn.style.display = 'inline-block';
+            noBtn.style.display = 'inline-block';
+            
+            // Reset button position
+            noBtn.style.position = 'static';
+            noBtn.style.left = 'auto';
+            noBtn.style.top = 'auto';
+            
+            // Reset main text
+            document.querySelector('h1').innerHTML = "Will You Be My Valentine?";
+            document.querySelector('p').innerHTML = "From the moment we met, you've filled my life with joy and happiness. Every day with you feels like a beautiful dream. Will you make me the happiest person and be my Valentine?";
+            
+            // Reset button text
+            noBtn.innerHTML = "No";
+            moveCount = 0;
+            
+            // Create new celebration
+            createCelebration();
+        });
+        
+        function createCelebration() {
+            // Create floating hearts celebration
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.animation = 'floatHearts 5s linear forwards';
+                    heart.style.color = getRandomColor();
+                    heart.style.fontSize = `${25 + Math.random() * 40}px`;
+                    heartsContainer.appendChild(heart);
+                    
+                    // Remove heart after animation
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.remove();
+                        }
+                    }, 5000);
+                }, i * 150);
+            }
+            
+            // Play celebration sound
+            playCelebrationSound();
+        }
+        
+        function createRosePetals() {
+            // Create falling rose petals
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.style.position = 'fixed';
+                    petal.style.width = '20px';
+                    petal.style.height = '20px';
+                    petal.style.background = 'radial-gradient(circle at 30% 30%, #ff6699, #ff3366)';
+                    petal.style.borderRadius = '50%';
+                    petal.style.left = `${Math.random() * 100}%`;
+                    petal.style.top = '-30px';
+                    petal.style.zIndex = '5';
+                    petal.style.opacity = '0.8';
+                    document.body.appendChild(petal);
+                    
+                    // Animate petal falling
+                    const animation = petal.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 0.8 },
+                        { transform: `translateY(${window.innerHeight + 50}px) rotate(${360 + Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: 3000 + Math.random() * 4000,
+                        easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+                    });
+                    
+                    // Remove petal after animation
+                    animation.onfinish = () => {
+                        if (petal.parentNode) {
+                            petal.remove();
+                        }
+                    };
+                }, i * 200);
+            }
+        }
+        
+        function getRandomColor() {
+            const colors = ['#ff3385', '#ffcc00', '#33cc33', '#3399ff', '#cc33ff', '#ff6666', '#ff9900'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        function playCelebrationSound() {
+            // Simple celebration tones using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Play a happy melody
+                const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51]; // C5, E5, G5, C6, E6
+                
+                notes.forEach((note, index) => {
+                    setTimeout(() => {
+                        playNote(audioContext, note, 0.2);
+                    }, index * 200);
+                });
+                
+            } catch (e) {
+                console.log("Audio not supported");
+            }
+        }
+        
+        function playNote(audioContext, frequency, duration) {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+        
+        // Initialize button position
+        window.addEventListener('load', function() {
+            // Ensure buttons are positioned correctly
+            noBtn.style.position = 'static';
+        });
+    </script>
+</body>
+</html>
